@@ -1,0 +1,20 @@
+.select-field {
+    /*height: 45px !important;
+    min-width: 100px !important;*/
+}
+
+.select-field-label-primary {
+    color: var(color-primary) !important;
+}
+
+.select-field-label-secondary {
+    color: var(color-secondary) !important;
+}
+
+.select-field-label-success {
+    color: var(color-success) !important;
+}
+
+.select-field-label-error {
+    color: var(color-error) !important;
+}

@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #111d45;
+  --color-secondary: #c50808;
+  --color-accent: #d7d1f0;
+  --color-background: #f8fafc;
+  --color-border: #e9eaeb;
+  --color-muted: #535862;
+  --color-success: #28c76f;
+  --color-success-rgb: 40, 199, 111;
+  --color-warning: #ffc107;
+  --color-rojo-c: #c50808;
+  --color-rojo-c-rgb: 197, 8, 8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jardal-app/jardal-builder/main/schema/jardal.schema.json",
+  "title": "jardal.json",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stored as snake_case."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^[^<>{}\"'`\\\\\\r\\n]+$"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "es"
+      ],
+      "default": "en"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "api",
+          "web",
+          "mobile"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "logo": {
+      "type": "string",
+      "description": "Path to a PNG, relative to the project."
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      },
+      "description": "Shortcut for a single `main` section."
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stored as snake_case."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^<>{}\"'`\\\\\\r\\n]+$"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon name, see `jardal types`.",
+          "examples": [
+            "academic",
+            "archive",
+            "attachment",
+            "beaker",
+            "bell",
+            "bolt",
+            "book",
+            "briefcase",
+            "building",
+            "cake",
+            "calculator",
+            "calendar",
+            "camera",
+            "cart",
+            "cash",
+            "chart",
+            "chat",
+            "check",
+            "chip",
+            "clipboard",
+            "clock",
+            "cloud",
+            "code",
+            "credit-card",
+            "cube",
+            "document",
+            "flag",
+            "folder",
+            "gift",
+            "globe",
+            "grid",
+            "heart",
+            "home",
+            "id",
+            "image",
+            "inbox",
+            "key",
+            "library",
+            "lightbulb",
+            "link",
+            "list",
+            "lock",
+            "mail",
+            "map",
+            "map-pin",
+            "medical",
+            "megaphone",
+            "money",
+            "music",
+            "news",
+            "paint",
+            "pencil",
+            "phone",
+            "puzzle",
+            "receipt",
+            "rocket",
+            "scale",
+            "server",
+            "settings",
+            "shield",
+            "shop",
+            "shopping-bag",
+            "sparkles",
+            "stack",
+            "star",
+            "tag",
+            "ticket",
+            "tools",
+            "trophy",
+            "truck",
+            "user",
+            "user-circle",
+            "users",
+            "user-group",
+            "video",
+            "wallet"
+          ]
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module"
+          }
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "name",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stored as snake_case."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^<>{}\"'`\\\\\\r\\n]+$"
+        },
+        "singular": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^<>{}\"'`\\\\\\r\\n]+$"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon name, see `jardal types`.",
+          "examples": [
+            "academic",
+            "archive",
+            "attachment",
+            "beaker",
+            "bell",
+            "bolt",
+            "book",
+            "briefcase",
+            "building",
+            "cake",
+            "calculator",
+            "calendar",
+            "camera",
+            "cart",
+            "cash",
+            "chart",
+            "chat",
+            "check",
+            "chip",
+            "clipboard",
+            "clock",
+            "cloud",
+            "code",
+            "credit-card",
+            "cube",
+            "document",
+            "flag",
+            "folder",
+            "gift",
+            "globe",
+            "grid",
+            "heart",
+            "home",
+            "id",
+            "image",
+            "inbox",
+            "key",
+            "library",
+            "lightbulb",
+            "link",
+            "list",
+            "lock",
+            "mail",
+            "map",
+            "map-pin",
+            "medical",
+            "megaphone",
+            "money",
+            "music",
+            "news",
+            "paint",
+            "pencil",
+            "phone",
+            "puzzle",
+            "receipt",
+            "rocket",
+            "scale",
+            "server",
+            "settings",
+            "shield",
+            "shop",
+            "shopping-bag",
+            "sparkles",
+            "stack",
+            "star",
+            "tag",
+            "ticket",
+            "tools",
+            "trophy",
+            "truck",
+            "user",
+            "user-circle",
+            "users",
+            "user-group",
+            "video",
+            "wallet"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      }
+    },
+    "field": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "name:type[:flag|key=value]..."
+        },
+        {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stored as snake_case."
+            },
+            "type": {
+              "enum": [
+                "string",
+                "text",
+                "number",
+                "boolean",
+                "date",
+                "datetime",
+                "time",
+                "ref",
+                "file",
+                "location",
+                "str",
+                "varchar",
+                "enum",
+                "select",
+                "email",
+                "url",
+                "textarea",
+                "longtext",
+                "markdown",
+                "int",
+                "integer",
+                "float",
+                "double",
+                "decimal",
+                "money",
+                "bool",
+                "checkbox",
+                "date-time",
+                "datetime-local",
+                "datetimelocal",
+                "timestamp",
+                "objectid",
+                "reference",
+                "relation",
+                "foreign",
+                "fk",
+                "files",
+                "image",
+                "images",
+                "photo",
+                "photos",
+                "document",
+                "map",
+                "geo",
+                "gps",
+                "coordinates"
+              ],
+              "default": "string"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "list": {
+              "type": "boolean"
+            },
+            "readOnly": {
+              "type": "boolean"
+            },
+            "minLength": {
+              "type": "number"
+            },
+            "maxLength": {
+              "type": "number"
+            },
+            "digitsOnly": {
+              "type": "boolean"
+            },
+            "transform": {
+              "enum": [
+                "uppercase",
+                "lowercase"
+              ]
+            },
+            "format": {
+              "enum": [
+                "email",
+                "phone",
+                "url"
+              ]
+            },
+            "options": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "multiple": {
+              "type": "boolean"
+            },
+            "default": {},
+            "placeholder": {
+              "type": "string"
+            },
+            "min": {},
+            "max": {},
+            "step": {
+              "type": "number"
+            },
+            "autoIncrement": {
+              "type": "boolean"
+            },
+            "trueLabel": {
+              "type": "string"
+            },
+            "falseLabel": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string",
+              "description": "Module name, `user` or `group`."
+            },
+            "display": {
+              "type": "string"
+            },
+            "embed": {
+              "type": "boolean"
+            },
+            "widget": {
+              "enum": [
+                "select",
+                "autocomplete"
+              ]
+            },
+            "accept": {
+              "type": "string"
+            },
+            "maxFiles": {
+              "type": "number"
+            },
+            "maxSizeMB": {
+              "type": "number"
+            },
+            "maxImageSizeMB": {
+              "type": "number"
+            },
+            "resizeImages": {
+              "type": "boolean"
+            },
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

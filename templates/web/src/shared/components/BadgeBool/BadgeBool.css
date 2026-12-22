@@ -1,0 +1,15 @@
+.badge-bool {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  padding: 0 10px;
+}
+
+.badge-bool--green {
+  background-color: rgb(var(--color-success-rgb),0.2) !important;
+  color: var(--color-success) !important;
+}
+
+.badge-bool--red {
+  background-color: rgb(var(--color-rojo-c-rgb),0.2) !important;
+    color: var(--color-rojo-c)!important;
+}

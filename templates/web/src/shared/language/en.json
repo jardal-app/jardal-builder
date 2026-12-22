@@ -1,0 +1,135 @@
+{
+  "Auth": {
+    "Subtitle": "Sign in to continue",
+    "Username": "Username",
+    "Password": "Password",
+    "Submit": "Sign in",
+    "ShowPassword": "Show password",
+    "HidePassword": "Hide password",
+    "Failed": "Could not sign in"
+  },
+  "Access": {
+    "Title": "Access denied",
+    "Message": "You do not have permission to open this section"
+  },
+  "NotFound": {
+    "Title": "Page not found",
+    "Back": "Go to the dashboard"
+  },
+  "Profile": {
+    "Title": "My profile",
+    "NewPassword": "New password (leave empty to keep it)",
+    "Saved": "Profile updated"
+  },
+  "Network": {
+    "Title": "Connection problem",
+    "Timeout": "The server is taking too long to answer. Please try again."
+  },
+  "Component": {
+    "Common": {
+      "Ok": "OK",
+      "NoOptions": "No options",
+      "AllFields": "All fields"
+    },
+    "Search": {
+      "Placeholder": "Type to search",
+      "Button": "Search"
+    },
+    "Pagination": {
+      "Label": "Pagination",
+      "Of": "of",
+      "PerPage": "Items per page"
+    },
+    "Map": {
+      "latitude": "Latitude",
+      "longitude": "Longitude"
+    },
+    "FilesViewer": {
+      "Empty": "No files"
+    },
+    "FilesUpload": {
+      "DropHere": "Drop here",
+      "DropOrSelect": "Drop files here or select them",
+      "TooLargeTitle": "File too large",
+      "TooLargeText": "The maximum size is {{maxSize}} MB.",
+      "InvalidTitle": "File not allowed",
+      "InvalidText": "Some files have a type that is not accepted.",
+      "DuplicateTitle": "Duplicate file",
+      "DuplicateText": "The file {{name}} is already in the list.",
+      "LimitTitle": "Too many files",
+      "LimitText": "You can upload at most {{maxFiles}} file(s).",
+      "DeleteTitle": "Delete file?",
+      "DeleteText": "It will be removed when you save.",
+      "ConfirmDelete": "Yes, delete"
+    }
+  },
+  "Common": {
+    "Home": "Home",
+    "Menu": "Menu",
+    "Welcome": "Welcome, {{name}}",
+    "UserManagement": "User management",
+    "SignOut": "Sign out",
+    "List": {
+      "Title": "{{entity}}"
+    },
+    "Form": {
+      "Create": "New: {{entity}}",
+      "Update": "Edit: {{entity}}",
+      "LastUser": "Last edited by",
+      "CreatedAt": "Created at",
+      "UpdatedAt": "Updated at"
+    },
+    "FormError": "Please check the form",
+    "Table": {
+      "Number": "No.",
+      "Actions": "Actions",
+      "Empty": "No records",
+      "View": "View",
+      "Edit": "Edit",
+      "Delete": "Delete"
+    },
+    "DateRanges": {
+      "Today": "Today",
+      "LastWeek": "Last week",
+      "LastMonth": "Last month",
+      "CustomRange": "Custom range"
+    },
+    "Errors": {
+      "Required": "{{field}} is required",
+      "ReadFailed": "Could not read the data",
+      "DeleteFailed": "Could not delete: {{entity}}",
+      "UpdateFailed": "Could not update: {{entity}}",
+      "CreateFailed": "Could not create: {{entity}}",
+      "UploadFailed": "Could not upload the files. Nothing was saved."
+    },
+    "Success": {
+      "Title": "Done",
+      "Created": "Created: {{entity}}",
+      "Updated": "Updated: {{entity}}",
+      "Deleted": "Deleted: {{entity}}"
+    },
+    "Error": "Error",
+    "ActivityInfo": "Activity",
+    "Report": "Report",
+    "ReportOf": "Report: {{entity}}",
+    "New": "New: {{entity}}",
+    "Accept": "Accept",
+    "Cancel": "Cancel",
+    "Print": "Print",
+    "SavePdf": "Save PDF",
+    "Download": "Download {{entity}}",
+    "Back": "Back",
+    "TimeRange": "Time range",
+    "From": "From:",
+    "To": "To:",
+    "VisibleColumns": "Visible columns",
+    "RecordsOf": "Records of:",
+    "RecordsCount": "Total records",
+    "Date": "Date",
+    "Yes": "Yes",
+    "No": "No",
+    "Detail": "Detail: {{entity}}",
+    "Delete": "Delete {{entity}}",
+    "ConfirmDeleteMessage": "Are you sure you want to delete this record? This cannot be undone."
+  }
+}
