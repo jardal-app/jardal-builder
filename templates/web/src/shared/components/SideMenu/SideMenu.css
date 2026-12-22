@@ -1,0 +1,251 @@
+.side-menu {
+    width: 66px !important;
+    height: 100%;
+    transition: width 0.3s ease;
+    position: relative;
+    z-index: 10;
+    color: white;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.css-wgowiz-MuiPaper-root-MuiDrawer-paper {
+    overflow: visible;
+}
+
+.side-menu.expanded {
+    width: 256px !important;
+}
+
+.side-menu .MuiDrawer-paper {
+    width: inherit !important;
+    background-color: var(--color-primary) !important;
+    color: inherit !important;
+    border-right: inherit !important;
+    border-radius: 0 12px 12px 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.side-menu-list {
+    position: relative;
+}
+
+.side-menu-child-list {
+    margin-left: 15% !important;
+    width: 85% !important;
+    gap: 12px !important;
+}
+
+.side-menu-list::before {
+    content: "";
+    position: absolute;
+    left: 33px;
+    top: -5px;
+    bottom: 30px;
+    border-left: 2px solid var(--color-lavanda);
+}
+
+.side-menu-child-list>.side-menu-item::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: -15px;
+    width: 15px;
+    height: 15px;
+    border-left: 2px solid var(--color-lavanda);
+    border-top: 2px solid var(--color-lavanda);
+    border-top-left-radius: 10px;
+    transform: rotate(-90deg)
+}
+
+/* Items del menú */
+.side-menu-item {
+    min-height: 40px;
+    justify-content: initial;
+    padding: 0 10px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: background-color 0.2s ease;
+    margin: 10px 10px 0px 10px !important;
+    border-radius: 8px !important;
+}
+
+.side-menu-item--red {
+    color: var(--color-rojo-c);
+
+}
+
+.side-menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.side-menu-item-selected {
+    background-color: var(--color-accent) !important;
+    color: var(--color-primary) !important;
+}
+
+.side-menu-item-selected .side-menu-text span {
+    font-weight: 600 !important;
+}
+
+.side-menu-item-selected:hover {
+    background-color: var(--color-accent) !important;
+}
+
+/* Iconos del menú */
+.side-menu-icon {
+    min-width: 0;
+    margin-right: 10px;
+    justify-content: center;
+    color: inherit;
+}
+
+/* Texto del menú */
+.side-menu-text {
+    transition: opacity 0.3s ease;
+}
+
+.side-menu-text.expanded {
+    opacity: 1;
+}
+
+.side-menu-text.collapsed {
+    opacity: 0;
+}
+
+.w-65 {
+    width: 260px;
+    /* 65 * 4px = 260px, asumiendo que 1 unidad en Tailwind es 4px */
+}
+
+/* Estilos para la barra de desplazamiento */
+.side-menu::-webkit-scrollbar {
+    width: px;
+    /* Ancho de la barra de desplazamiento */
+}
+
+.side-menu::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.6);
+    /* Color y opacidad del 'thumb' */
+    border-radius: 2px;
+    /* Redondez del 'thumb' */
+}
+
+.side-menu::-webkit-scrollbar-track {
+    background: transparent;
+    /* Fondo de la barra de desplazamiento */
+}
+
+.side-menu .flex-1 {
+    flex: 1;
+    /* Ocupa todo el espacio disponible */
+    min-width: 0;
+    /* Evita el desbordamiento */
+}
+
+.side-menu.expanded {
+    width: 260px;
+    height: 100%;
+    color: white;
+}
+
+.submenu {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-in-out;
+}
+
+.submenu.max-h-40 {
+    max-height: 40rem;
+}
+
+.submenu-icons {
+    display: none;
+}
+
+.submenu-icons.block {
+    display: block;
+}
+
+.border-top-right {
+    border-top: 2px solid;
+    max-width: 240px;
+    margin-left: auto;
+}
+
+.border-top-right-sub {
+    border-top: 1px solid;
+    max-width: 215px;
+    margin-left: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.border-top-right-sub2 {
+    border-top: 0.2px solid;
+    max-width: 200px;
+    margin-left: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.degraded-background {
+    background: linear-gradient(to bottom,
+            transparent,
+            rgba(249, 250, 251, 0.2)
+            /* bg-gray-50 con opacidad del 30% */
+        );
+}
+
+.side-menu-title {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+}
+
+.side-menu-user-name {
+    font-size: 14px;
+}
+
+.divider {
+    border: 2px solid var(--color-lavanda);
+    border-radius: 10px;
+    width: 100%;
+}
+
+.fix-button {
+    position: absolute;
+    border: solid 2px var(--color-border);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    background-color: var(--color-primary) !important;
+    z-index: 11;
+    left: 240px;
+    top: 18px;
+    color: var(--color-border);
+    opacity: 1;
+    transition: left 0.3s cubic-bezier(.4, 0, .2, 1), opacity 0.2s cubic-bezier(.4, 0, .2, 1);
+    pointer-events: auto;
+}
+
+.fix-button.collapsed {
+    left: calc(var(--spacing) * 16);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fix-button.expanded {
+    left: 240px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.w-16 {
+    width: calc(var(--spacing) * 16);
+}

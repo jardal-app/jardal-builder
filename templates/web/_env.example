@@ -1,0 +1,3 @@
+# Optional. Copy to .env to change the defaults.
+VITE_API_URL=http://localhost:4014
+VITE_SESSION_REFRESH_MINUTES=15

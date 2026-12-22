@@ -1,0 +1,4 @@
+# Optional. Copy to .env to change the defaults.
+# On a real device use your computer's network address instead of localhost.
+VITE_API_URL=http://localhost:4014
+VITE_SESSION_REFRESH_MINUTES=15

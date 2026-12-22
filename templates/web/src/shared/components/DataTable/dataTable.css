@@ -1,0 +1,21 @@
+.wrapper-table{
+border: 1px solid #EAECF0;
+
+}
+
+.table-head {
+    background-color: #F9FAFB;
+    border: 1px solid #EAECF0;
+    position: sticky;
+}
+.table-head th {
+  color: #667085;
+}
+
+.table-body{
+border: 1px solid #EAECF0;
+}
+
+.table-body tr:nth-child(even) {
+  background-color: transparent !important;
+}

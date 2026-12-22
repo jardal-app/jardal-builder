@@ -1,0 +1,62 @@
+{
+  "name": "store",
+  "title": "Store",
+  "language": "en",
+  "targets": ["api", "web"],
+  "sections": [
+    {
+      "name": "catalog",
+      "label": "Catalog",
+      "icon": "tag",
+      "modules": [
+        {
+          "name": "categories",
+          "singular": "Category",
+          "icon": "folder",
+          "fields": ["name:string:required"]
+        },
+        {
+          "name": "products",
+          "singular": "Product",
+          "icon": "cube",
+          "fields": [
+            "sku:string:required:uppercase",
+            "name:string:required",
+            "category:ref=categories.name:required:select",
+            "price:number:required:min=0:step=0.01",
+            "stock:number:min=0:default=0",
+            "tags:string=new|offer|imported:multiple",
+            "pictures:images",
+            "active:boolean:default=true"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sales",
+      "label": "Sales",
+      "icon": "cart",
+      "modules": [
+        {
+          "name": "customers",
+          "singular": "Customer",
+          "icon": "users",
+          "fields": ["name:string:required", "email:email", "phone:string:format=phone", "address:text", "position:location"]
+        },
+        {
+          "name": "orders",
+          "singular": "Order",
+          "icon": "shopping-bag",
+          "fields": [
+            "number:number:autoincrement",
+            "customer:ref=customers.name:required",
+            "items:ref=products.name:multiple:embed:required",
+            "total:number:required:min=0:step=0.01",
+            "status:string=pending|paid|shipped:required:default=pending",
+            "ordered_at:datetime:default=now"
+          ]
+        }
+      ]
+    }
+  ]
+}

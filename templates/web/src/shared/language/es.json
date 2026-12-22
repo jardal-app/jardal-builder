@@ -1,0 +1,135 @@
+{
+  "Auth": {
+    "Subtitle": "Inicia sesión para continuar",
+    "Username": "Nombre de usuario",
+    "Password": "Contraseña",
+    "Submit": "Ingresar",
+    "ShowPassword": "Mostrar contraseña",
+    "HidePassword": "Ocultar contraseña",
+    "Failed": "No se pudo iniciar sesión"
+  },
+  "Access": {
+    "Title": "Acceso denegado",
+    "Message": "No tiene permisos para acceder a esta sección"
+  },
+  "NotFound": {
+    "Title": "Página no encontrada",
+    "Back": "Ir al panel"
+  },
+  "Profile": {
+    "Title": "Mi perfil",
+    "NewPassword": "Nueva contraseña (vacío para mantenerla)",
+    "Saved": "Perfil actualizado"
+  },
+  "Network": {
+    "Title": "Problema de conexión",
+    "Timeout": "El servidor tarda demasiado en responder. Inténtalo de nuevo."
+  },
+  "Component": {
+    "Common": {
+      "Ok": "Aceptar",
+      "NoOptions": "Sin opciones",
+      "AllFields": "Todos los campos"
+    },
+    "Search": {
+      "Placeholder": "Escribe para buscar",
+      "Button": "Buscar"
+    },
+    "Pagination": {
+      "Label": "Paginación",
+      "Of": "de",
+      "PerPage": "Elementos por página"
+    },
+    "Map": {
+      "latitude": "Latitud",
+      "longitude": "Longitud"
+    },
+    "FilesViewer": {
+      "Empty": "Sin archivos"
+    },
+    "FilesUpload": {
+      "DropHere": "Suelta aquí",
+      "DropOrSelect": "Arrastra archivos aquí o selecciónalos",
+      "TooLargeTitle": "Archivo demasiado grande",
+      "TooLargeText": "El tamaño máximo es {{maxSize}} MB.",
+      "InvalidTitle": "Archivo no permitido",
+      "InvalidText": "Algunos archivos tienen un tipo no permitido.",
+      "DuplicateTitle": "Archivo duplicado",
+      "DuplicateText": "El archivo {{name}} ya está en la lista.",
+      "LimitTitle": "Límite de archivos excedido",
+      "LimitText": "Solo se pueden cargar {{maxFiles}} archivo(s) como máximo.",
+      "DeleteTitle": "¿Eliminar archivo?",
+      "DeleteText": "Se eliminará al guardar.",
+      "ConfirmDelete": "Sí, eliminar"
+    }
+  },
+  "Common": {
+    "Home": "Inicio",
+    "Menu": "Menú",
+    "Welcome": "Hola, {{name}}",
+    "UserManagement": "Gestión de usuarios",
+    "SignOut": "Cerrar sesión",
+    "List": {
+      "Title": "{{entity}}"
+    },
+    "Form": {
+      "Create": "Registrar: {{entity}}",
+      "Update": "Editar: {{entity}}",
+      "LastUser": "Último editor",
+      "CreatedAt": "Creado el",
+      "UpdatedAt": "Actualizado el"
+    },
+    "FormError": "Revisa el formulario",
+    "Table": {
+      "Number": "Nro.",
+      "Actions": "Acciones",
+      "Empty": "No existen registros",
+      "View": "Ver",
+      "Edit": "Editar",
+      "Delete": "Eliminar"
+    },
+    "DateRanges": {
+      "Today": "Hoy",
+      "LastWeek": "Última semana",
+      "LastMonth": "Último mes",
+      "CustomRange": "Rango personalizado"
+    },
+    "Errors": {
+      "Required": "{{field}} es obligatorio",
+      "ReadFailed": "No se pudieron leer los datos",
+      "DeleteFailed": "No se pudo eliminar: {{entity}}",
+      "UpdateFailed": "No se pudo actualizar: {{entity}}",
+      "CreateFailed": "No se pudo crear: {{entity}}",
+      "UploadFailed": "No se pudieron subir los archivos. No se guardó nada."
+    },
+    "Success": {
+      "Title": "Listo",
+      "Created": "Registro creado: {{entity}}",
+      "Updated": "Registro actualizado: {{entity}}",
+      "Deleted": "Registro eliminado: {{entity}}"
+    },
+    "Error": "Error",
+    "ActivityInfo": "Actividad",
+    "Report": "Reporte",
+    "ReportOf": "Reporte: {{entity}}",
+    "New": "Nuevo: {{entity}}",
+    "Accept": "Aceptar",
+    "Cancel": "Cancelar",
+    "Print": "Imprimir",
+    "SavePdf": "Guardar PDF",
+    "Download": "Descargar {{entity}}",
+    "Back": "Volver",
+    "TimeRange": "Rango de tiempo",
+    "From": "Desde:",
+    "To": "Hasta:",
+    "VisibleColumns": "Columnas visibles",
+    "RecordsOf": "Registros de:",
+    "RecordsCount": "Registros en total",
+    "Date": "Fecha",
+    "Yes": "Sí",
+    "No": "No",
+    "Detail": "Detalle: {{entity}}",
+    "Delete": "Eliminar {{entity}}",
+    "ConfirmDeleteMessage": "¿Seguro que deseas eliminar este registro? No se puede deshacer."
+  }
+}

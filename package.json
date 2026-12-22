@@ -1,0 +1,52 @@
+{
+  "name": "jardal-builder",
+  "version": "1.0.0",
+  "description": "Deterministic full-stack generator for developers and AI agents: one JSON spec in, a wired Express + React + Ionic enterprise app out.",
+  "keywords": [
+    "cli",
+    "generator",
+    "scaffold",
+    "crud",
+    "admin-panel",
+    "mern",
+    "express",
+    "mongodb",
+    "react",
+    "ionic",
+    "ai-agents",
+    "agent-skills",
+    "claude-code",
+    "codex"
+  ],
+  "homepage": "https://github.com/jardal-app/jardal-builder#readme",
+  "bugs": "https://github.com/jardal-app/jardal-builder/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jardal-app/jardal-builder.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Diego Claros (https://github.com/ldclaros)",
+  "type": "module",
+  "bin": {
+    "jardal": "bin/jardal.js",
+    "jardal-builder": "bin/jardal.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "skills",
+    "examples",
+    "schema",
+    "docs",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js"
+  }
+}

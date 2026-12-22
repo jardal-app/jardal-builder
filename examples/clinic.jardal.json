@@ -1,0 +1,72 @@
+{
+  "name": "clinic",
+  "title": "Clinic",
+  "language": "en",
+  "targets": ["api", "web", "mobile"],
+  "sections": [
+    {
+      "name": "care",
+      "label": "Care",
+      "icon": "heart",
+      "modules": [
+        {
+          "name": "patients",
+          "singular": "Patient",
+          "icon": "users",
+          "fields": [
+            "name:string:required",
+            "document_number:string:required",
+            "birth_date:date",
+            "phone:string:format=phone",
+            "email:email",
+            "photo:image",
+            "allergies:text"
+          ]
+        },
+        {
+          "name": "doctors",
+          "singular": "Doctor",
+          "icon": "user-circle",
+          "fields": [
+            "name:string:required",
+            "specialty:string=general|pediatrics|cardiology:required",
+            "license:string:required",
+            "account:ref=user"
+          ]
+        },
+        {
+          "name": "appointments",
+          "singular": "Appointment",
+          "icon": "calendar",
+          "fields": [
+            "scheduled_at:datetime:required:default=now",
+            "patient:ref=patients.name:required",
+            "doctor:ref=doctors.name:required",
+            "status:string=scheduled|done|cancelled:required:default=scheduled",
+            "notes:text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "billing",
+      "label": "Billing",
+      "icon": "cash",
+      "modules": [
+        {
+          "name": "invoices",
+          "singular": "Invoice",
+          "icon": "receipt",
+          "fields": [
+            "number:number:autoincrement",
+            "patient:ref=patients.name:required",
+            "total:number:required:min=0",
+            "paid:boolean",
+            "issued_on:date:default=now",
+            "attachments:files"
+          ]
+        }
+      ]
+    }
+  ]
+}

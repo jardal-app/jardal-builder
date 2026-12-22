@@ -1,0 +1,44 @@
+{
+  "name": "school",
+  "title": "Colegio",
+  "language": "es",
+  "targets": ["api", "web", "mobile"],
+  "sections": [
+    {
+      "name": "academico",
+      "label": "Académico",
+      "icon": "academic",
+      "modules": [
+        {
+          "name": "docentes",
+          "singular": "Docente",
+          "icon": "user-circle",
+          "fields": ["nombre:string:required", "especialidad:string", "correo:email", "usuario:ref=user"]
+        },
+        {
+          "name": "cursos",
+          "singular": "Curso",
+          "icon": "book",
+          "fields": [
+            "nombre:string:required",
+            "nivel:string=inicial|primaria|secundaria:required",
+            "tutor:ref=docentes.nombre"
+          ]
+        },
+        {
+          "name": "estudiantes",
+          "singular": "Estudiante",
+          "icon": "users",
+          "fields": [
+            "nombre:string:required",
+            "curso:ref=cursos.nombre:required:select",
+            "fecha_nacimiento:date",
+            "becado:boolean",
+            { "name": "telefono_tutor", "type": "string", "label": "Teléfono del tutor", "format": "phone" },
+            "foto:image"
+          ]
+        }
+      ]
+    }
+  ]
+}

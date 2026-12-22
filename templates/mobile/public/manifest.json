@@ -1,0 +1,9 @@
+{
+  "name": "__APP_TITLE__",
+  "short_name": "__APP_TITLE__",
+  "icons": [{ "src": "/logo.png", "type": "image/png", "sizes": "256x256" }],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#111d45",
+  "background_color": "#ffffff"
+}
