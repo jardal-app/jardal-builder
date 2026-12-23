@@ -10,7 +10,12 @@ async function startEmbeddedDatabase() {
   const dbPath = path.resolve('.data/mongo');
   await mkdir(dbPath, { recursive: true });
   console.log('Starting embedded MongoDB (the first run downloads it)...');
-  const server = await MongoMemoryServer.create({ instance: { dbPath, storageEngine: 'wiredTiger' } });
+  // Pinned: unpinned resolves to 8.x, whose binary aborts on boot in restricted
+  // containers without /sys. MONGOMS_VERSION still overrides this default.
+  const server = await MongoMemoryServer.create({
+    instance: { dbPath, storageEngine: 'wiredTiger' },
+    binary: { version: process.env.MONGOMS_VERSION || '7.0.14' }
+  });
   for (const signal of ['SIGINT', 'SIGTERM']) {
     process.once(signal, async () => {
       await mongoose.disconnect();
