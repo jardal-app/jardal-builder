@@ -87,23 +87,25 @@ The prompt names only the skill, the domain, the module names, the relative
 output dir and the relation. It gives no commands, no spec format, no field
 syntax: the agent must read the skill for all of that.
 
-Harness setup, identical except where an agent needs a documented workaround:
+Harness setup, identical except where an agent needs a documented workaround
+(run from the checkout under test):
 
 ```bash
+REPO="$(pwd)"  # the checkout under test; here /home/develop/development/Jardal/jardal-builder
+export REPO
 rm -rf /tmp/jardal-1319 && mkdir -p /tmp/jardal-1319/bin \
   /tmp/jardal-1319/claude /tmp/jardal-1319/codex /tmp/jardal-1319/muse
-cat > /tmp/jardal-1319/bin/jardal <<'EOF'
+# Unquoted EOF: $REPO expands now so the wrapper embeds the absolute path;
+# "\$@" stays literal for runtime arguments.
+cat > /tmp/jardal-1319/bin/jardal <<EOF
 #!/bin/sh
-exec node $REPO/bin/jardal.js "$@"
+exec node "$REPO/bin/jardal.js" "\$@"
 EOF
 chmod +x /tmp/jardal-1319/bin/jardal
 for d in claude codex muse; do
   node bin/jardal.js skill install --project --dir /tmp/jardal-1319/$d
 done
 ```
-
-(`$REPO` is the checkout under test; here
-`/home/develop/development/Jardal/jardal-builder`.)
 
 - `jardal` on PATH resolves to the checkout under test. The skill says "Use
   `jardal` if it is on the PATH, otherwise `npx -y github:jardal-app/...`":
@@ -328,6 +330,8 @@ defect. Dated finding F2.
 Host reproduction (any host with `GEMINI_API_KEY`):
 
 ```bash
+REPO="$(pwd)"  # the checkout under test (run this block from the repo root)
+export REPO
 export GEMINI_API_KEY=...   # or complete `gemini` OAuth login once
 rm -rf /tmp/jardal-1319-gemini && mkdir -p /tmp/jardal-1319-gemini
 node bin/jardal.js skill install --project --dir /tmp/jardal-1319-gemini
