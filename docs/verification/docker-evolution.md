@@ -4,7 +4,7 @@ Ticket #1318. Covers the `docs/TESTING.md` release checklist items:
 
 - with custom edits, run `add`, `rename`, `move` and `remove`; the app still starts
 - `set targets` adds mobile to an existing project
-- `docker compose up --build` serves a working app
+- `docker compose up --build` serves a working app (**open**: never executed, see C5)
 
 ## Reproducibility stamp
 
@@ -146,8 +146,8 @@ Checklist item 2: PASS.
 The sandbox ships the Docker CLI but no daemon
 (`docker ps` answers `Cannot connect to the Docker daemon`, socket absent),
 so `docker compose up --build` itself cannot run here. Everything below that is
-runnable without a daemon was executed 2026-12-24; the real `up --build` run is
-documented as exact host steps in C5.
+runnable without a daemon was executed 2026-12-24 (C1-C4). It supports, but does
+not replace, the real `up --build` run, whose host steps are in C5.
 
 ### C1. Compose file is valid and fail-closed
 
@@ -232,23 +232,33 @@ Observed 2026-12-24: `✓ built`, the marker URL is baked into
 
 ### C5. Host steps: the real `docker compose up --build` (not run here)
 
-On any host with a Docker daemon, from the generated app directory:
+On any host with a Docker daemon, from the generated app directory. Export the
+secrets: every `docker compose` command, including `logs` and `down`, refuses to
+run without them.
 
 ```bash
 cd /tmp/jardal-1318/clinic-evo   # or any freshly generated app
-JWT_SECRET=$(openssl rand -hex 48) ADMIN_PASSWORD=choose-a-strong-one \
-  docker compose up -d --build
-curl -s http://localhost:4014/health          # expect {"status":"ok"}
+export JWT_SECRET=$(openssl rand -hex 48) ADMIN_PASSWORD=choose-a-strong-one
+docker compose up -d --build
+curl -s --retry 30 --retry-delay 2 --retry-all-errors \
+  http://localhost:4014/health                # expect {"status":"ok"}
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:7011/  # expect 200
 docker compose logs api | grep 'API ready'
-docker compose down -v   # teardown removes the scratch volumes
 ```
 
 Then sign in at `http://localhost:7011` as `admin` with the chosen
-`ADMIN_PASSWORD` and walk one module (create, edit, delete).
+`ADMIN_PASSWORD` and walk one module (create, edit, delete). Tear down
+afterwards:
 
-Checklist item 3: PASS subject to the host run — all daemonless evidence is
-green; only the final `up --build` needs a daemon.
+```bash
+docker compose down -v   # removes the scratch volumes
+```
+
+To close the item, record here the run date, repo SHA and the observed output of
+the commands and the module walk above.
+
+Checklist item 3: OPEN — `docker compose up --build` has never been executed, so
+nothing shows that the images build or that the containers serve a working app.
 
 ## Findings, observations, gaps
 
@@ -266,9 +276,12 @@ Observations (2026-12-24, not defects):
   billing` would drop it.
 - Web and mobile builds print chunk-size warnings but succeed (same as #1310).
 
+Open checklist items:
+
+- Item 3, `docker compose up --build` against a real daemon: host steps in C5.
+
 Recorded gaps (out of scope for this ticket):
 
-- `docker compose up --build` against a real daemon: host step C5 above.
 - macOS and Windows runs (host is Linux).
 - Manual UI checklist and skill-with-real-agents sessions (sibling tickets).
 - The school example was not re-driven here: generation plus boot of all three
