@@ -25,7 +25,7 @@ clinic app generated from `examples/clinic.jardal.json`:
 | Browser driver | agent-browser 0.38.2 |
 | Browser | Chrome 159 headless (`--no-sandbox` in containers); run A proves `HeadlessChrome/159.0.0.0` via PDF metadata, run B used freshly installed `159.0.8154.112` |
 | Web viewport | 1280x577 |
-| Mobile viewport | 1081x2340 (same headless Chrome, mobile dimensions; no separate device/emulator runtime on this host — see §Gaps) |
+| Mobile viewport | 1081x2340 (same headless Chrome at mobile dimensions; no device or emulator runtime on this host — mobile leg PARTIAL, see §I and §K) |
 | Embedded MongoDB | 7.0.14 via `mongodb-memory-server` (template-pinned default; 80.8 MB first-boot download) |
 | Ports | API :4014, web :7011, mobile :8100 |
 
@@ -217,11 +217,12 @@ Observed run A against `npm run dev:mobile` (`http://localhost:8100`):
 
 Mobile runtime caveat: this host ships no Android SDK, `adb`, or emulator
 (all absent, verified 2026-12-25), so the mobile leg ran the served Ionic app
-in the same headless Chrome at mobile dimensions with touch-sized UI — real
-app use, but not a separate device/emulator runtime. Exact host steps for a
-device re-run are in §K.
+in desktop Chrome at mobile dimensions with touch-sized UI — real app use
+from a desktop browser, but no device or emulator runtime and short of the
+required real-device evidence. The §K on-device re-run is required as closing
+evidence.
 
-Mobile leg: PASS with the runtime caveat recorded below.
+Mobile leg: PARTIAL (desktop Chrome at mobile size only; §K on-device re-run pending).
 
 ## J. How the evidence was checked
 
@@ -257,13 +258,17 @@ Observations (2026-12-25, not defects):
 - The `doctors:ref=...:multiple` widget on patient create renders below the
   fold at 1280x577; run A set it (detail `53` proves the saved value).
 
+Required closing evidence:
+
+- Device/emulator runtime (REQUIRED closing evidence, pending): no separate
+  Android emulator or physical-device run (no SDK/`adb` here). Closing re-run:
+  serve the generated app on the LAN (`npm run dev:mobile` with the machine's
+  LAN IP as `VITE_API_URL` for the mobile build), open
+  `http://<lan-ip>:8100` on the device, and repeat §I (sign in, list, detail,
+  create, delete, report export, photo, sign out).
+
 Recorded gaps (out of scope for this ticket or its host):
 
-- Device/emulator runtime: no separate Android emulator or physical-device run
-  (no SDK/`adb` here). Host re-run: serve the generated app on the LAN
-  (`npm run dev:mobile` with the machine's LAN IP as `VITE_API_URL` for the
-  mobile build), open `http://<lan-ip>:8100` on the device, and repeat §I
-  (sign in, list, detail, create, delete, report export, photo, sign out).
 - Store and school apps (sibling tickets own them).
 - macOS and Windows runs (host is Linux).
 
