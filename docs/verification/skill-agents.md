@@ -44,7 +44,8 @@ No invented list. The CLI names its supported agents in two places:
 
 Union, distinct agents: Claude Code, Codex, Muse Code, Antigravity,
 Gemini CLI. "Others" is the open `.agents/skills` reader set; this ticket
-drives the five named agents (three headless here, two via host steps in §G).
+covers the five named agents (three headless here, two pending host steps
+in §G).
 
 ## B. Skill install
 
@@ -391,25 +392,37 @@ Observations (2026-12-24, not defects):
 - O6. Web builds print chunk-size warnings but succeed (same as
   #1310/#1311/#1318).
 
+Required closing evidence:
+
+- Gemini CLI session (REQUIRED closing evidence, pending): host step in §G
+  (needs `GEMINI_API_KEY` or OAuth); commit the transcript under
+  `docs/verification/transcripts/`.
+- Antigravity session (REQUIRED closing evidence, pending): host step in §G
+  (IDE-only, no headless CLI); commit the transcript under
+  `docs/verification/transcripts/`.
+
 Recorded gaps (out of scope for this ticket):
 
-- Gemini CLI session: host step in §G (needs `GEMINI_API_KEY` or OAuth).
-- Antigravity session: host step in §G (IDE-only, no headless CLI).
 - Manual UI checklist, Docker daemon run, macOS/Windows (sibling tickets).
 
 ## Checklist verdict
 
 `jardal skill install`, then ask each supported agent to create an app and
-add a related module, without further hints: PASS.
+add a related module, without further hints: PARTIAL (3 of 5 agents; Gemini
+CLI and Antigravity pending host sessions).
 
 - Claude Code: PASS (wired: validates, smoke passes, web builds, screens
   exist; transcript committed).
 - Codex: PASS (same, plus full API CRUD + negative validation by the
   agent; transcript committed).
 - Muse Code: PASS (same; transcript + redacted export committed).
-- Gemini CLI: host step in §G (no credentials in this sandbox).
-- Antigravity: host step in §G (IDE-only).
+- Gemini CLI: PENDING — host step in §G not run (no credentials in this
+  sandbox).
+- Antigravity: PENDING — host step in §G not run (IDE-only, no headless
+  CLI).
 
-Evidence is reproducible from a clean checkout via the §C commands; the
-only host-specific inputs are agent credentials (Codex `auth.json` copy,
+The item stays PARTIAL until the §G host sessions run and their transcripts
+are committed under `docs/verification/transcripts/`. Evidence for the three
+completed sessions is reproducible from a clean checkout via the §C commands;
+the only host-specific inputs are agent credentials (Codex `auth.json` copy,
 Claude sign-in, Muse provider) documented above.
