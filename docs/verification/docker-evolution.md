@@ -50,12 +50,31 @@ Observed 2026-12-24: `✔ clinic_evo: 4 modules — 278 created`.
 
 ### A2. Apply real custom edits before evolving
 
-Two edits in generated files (both referenced by live code, not comments alone):
+Two edits in generated files (both referenced by live code, not comments alone).
+Each edit carries a one-line `Custom clinic` marker comment so the A4
+`grep -n 'Custom clinic'` check reproduces verbatim:
 
-1. `api/modules/patients/domain/PatientsService.js`: added an exported
-   `normalizeDocumentNumber()` helper plus its comment block.
-2. `web/src/features/Private/care/patients/pages/Patients_list/index.jsx`: added
-   a `LIST_HINT` constant and rendered it under the page header.
+1. `api/modules/patients/domain/PatientsService.js`: insert immediately above
+   `export async function searchPatients`, on its own lines, exactly:
+   ```js
+   // Custom clinic edit (merge marker): document-number normalization.
+   export function normalizeDocumentNumber(value) {
+     return String(value ?? '').trim().toUpperCase();
+   }
+   ```
+   The marker is the `// Custom clinic ...` line; the exported helper below it
+   keeps the edit referenced by live code.
+2. `web/src/features/Private/care/patients/pages/Patients_list/index.jsx`:
+   insert immediately after the `populate` block (before
+   `function Patients_list()`), on its own lines, exactly:
+   ```js
+   // Custom clinic edit (merge marker): patients list hint.
+   const LIST_HINT = 'Contact front desk to update records';
+   ```
+   and render it immediately below the page header with exactly
+   `<p>{LIST_HINT}</p>` on its own line after the `<PageHeader ... />` line.
+   The `// Custom clinic ...` line is the marker the A4 grep matches; the
+   constant plus its render keep the edit referenced by live code.
 
 Both files are regenerated whenever patient fields change, so every field-level
 evolution below exercises the three-way merge.
