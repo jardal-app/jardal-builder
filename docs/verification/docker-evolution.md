@@ -4,7 +4,7 @@ Ticket #1318. Covers the `docs/TESTING.md` release checklist items:
 
 - with custom edits, run `add`, `rename`, `move` and `remove`; the app still starts
 - `set targets` adds mobile to an existing project
-- `docker compose up --build` serves a working app (**open**: never executed, see C5)
+- `docker compose up --build` serves a working app (**partial**: C1-C4 green without a daemon; gated C5 `up --build` run pending)
 
 ## Reproducibility stamp
 
@@ -257,11 +257,14 @@ afterwards:
 docker compose down -v   # removes the scratch volumes
 ```
 
-To close the item, record here the run date, repo SHA and the observed output of
-the commands and the module walk above.
+The C5 daemon run is the gating evidence required to close this item (§16.4):
+record here the run date, repo SHA and the observed output of the commands and
+the module walk above. The item stays PARTIAL until then.
 
-Checklist item 3: OPEN — `docker compose up --build` has never been executed, so
-nothing shows that the images build or that the containers serve a working app.
+Checklist item 3: PARTIAL — C1-C4 (compose validity, build contexts, env-var
+trace, daemonless production-boot proxy) are green, but the gated
+`docker compose up --build` run in C5 has never been executed, so nothing
+shows that the images build or that the containers serve a working app.
 
 ## Findings, observations, gaps
 
@@ -279,9 +282,10 @@ Observations (2026-12-24, not defects):
   billing` would drop it.
 - Web and mobile builds print chunk-size warnings but succeed (same as #1310).
 
-Open checklist items:
+Partial checklist items:
 
-- Item 3, `docker compose up --build` against a real daemon: host steps in C5.
+- Item 3, `docker compose up --build` against a real daemon: PARTIAL (C1-C4
+green); the gated C5 daemon run is the required closing evidence.
 
 Recorded gaps (out of scope for this ticket):
 
