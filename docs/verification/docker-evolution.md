@@ -23,6 +23,9 @@ Ticket #1318. Covers the `docs/TESTING.md` release checklist items:
 Every command below runs from a clean checkout of the generator repo at the SHA
 above. Generated apps live under `/tmp/jardal-1318/` (scratch, not committed).
 The generator CLI is invoked as `node bin/jardal.js` so no install step is needed.
+Run every `bash` block below in the same shell, starting from the checkout
+root: A1 captures that root as `$REPO` and later blocks reuse it, so no block
+hardcodes a machine-specific path.
 
 Baseline gates on the untouched repo, 2026-12-24: `npm test` 17/17 pass,
 `npm run check` prints `All checks passed.`
@@ -60,6 +63,7 @@ evolution below exercises the three-way merge.
 ### A3. Run add, rename, move, remove
 
 ```bash
+: "${REPO:?Run A1 first in this same shell so REPO points at the generator checkout.}"
 cd /tmp/jardal-1318/clinic-evo
 J=$REPO/bin/jardal.js  # path to this checkout
 node $J add field patients 'blood_type:string=A|B|AB|O'
@@ -100,6 +104,7 @@ The merged service file keeps `normalizeDocumentNumber()` above the regenerated
 ### A5. The evolved app still starts
 
 ```bash
+: "${REPO:?Run A1 first in this same shell so REPO points at the generator checkout.}"
 cd /tmp/jardal-1318/clinic-evo
 npm run setup
 node $REPO/scripts/smoke.js /tmp/jardal-1318/clinic-evo
@@ -119,6 +124,7 @@ Vehicle: fresh app from the bundled store spec, which ships `targets`
 `["api", "web"]` (no `mobile/` directory by design).
 
 ```bash
+: "${REPO:?Run A1 first in this same shell so REPO points at the generator checkout.}"
 cd "$REPO"
 node bin/jardal.js new store-plus --example store --dir /tmp/jardal-1318/store-plus
 cd /tmp/jardal-1318/store-plus
