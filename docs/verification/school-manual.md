@@ -58,10 +58,11 @@ location field, so the scratch app is evolved with three coverage fields on
 the resulting model (`Otros cursos` / `Curso ficha` / `Domicilio` in `22`).
 
 ```bash
+REPO=$(pwd)   # repo root of this checkout; capture it before leaving the directory
 rm -rf /tmp/jardal-1323 && mkdir -p /tmp/jardal-1323
 node bin/jardal.js new school-manual --example school --dir /tmp/jardal-1323/school-manual
 cd /tmp/jardal-1323/school-manual
-J=/home/develop/development/Jardal/jardal-builder/bin/jardal.js
+J=$REPO/bin/jardal.js
 node $J add field estudiantes 'otros_cursos:ref=cursos.nombre:multiple' \
   'curso_ficha:ref=cursos.nombre:embed' 'domicilio:location'
 npm run setup

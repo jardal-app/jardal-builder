@@ -55,10 +55,11 @@ evolution lists exactly the model the detail captures prove
 (`Doctors`/`Primary`/`Referred`/`Home` in `53`).
 
 ```bash
+REPO=$(pwd)   # repo root of this checkout; capture it before leaving the directory
 rm -rf /tmp/jardal-1321 && mkdir -p /tmp/jardal-1321
 node bin/jardal.js new clinic-manual --example clinic --dir /tmp/jardal-1321/clinic-manual
 cd /tmp/jardal-1321/clinic-manual
-J=/home/develop/development/Jardal/jardal-builder/bin/jardal.js
+J=$REPO/bin/jardal.js
 node $J add field patients 'doctors:ref=doctors.name:multiple' \
   'primary:ref=doctors.name:autocomplete' 'referred:ref=doctors.name:embed' 'home:location'
 npm run setup

@@ -38,6 +38,7 @@ Vehicle: fresh app from the bundled clinic spec.
 ### A1. Generate
 
 ```bash
+REPO=$(pwd)   # repo root of this checkout; capture it before leaving the directory
 rm -rf /tmp/jardal-1318 && mkdir -p /tmp/jardal-1318
 node bin/jardal.js new clinic-evo --example clinic --dir /tmp/jardal-1318/clinic-evo
 ```
@@ -60,7 +61,7 @@ evolution below exercises the three-way merge.
 
 ```bash
 cd /tmp/jardal-1318/clinic-evo
-J=/home/develop/development/Jardal/jardal-builder/bin/jardal.js  # path to this checkout
+J=$REPO/bin/jardal.js  # path to this checkout
 node $J add field patients 'blood_type:string=A|B|AB|O'
 node $J rename field patients phone mobile_phone
 node $J move module invoices --section care --position 1
@@ -101,7 +102,7 @@ The merged service file keeps `normalizeDocumentNumber()` above the regenerated
 ```bash
 cd /tmp/jardal-1318/clinic-evo
 npm run setup
-node /home/develop/development/Jardal/jardal-builder/scripts/smoke.js /tmp/jardal-1318/clinic-evo
+node $REPO/scripts/smoke.js /tmp/jardal-1318/clinic-evo
 npm --prefix web run build
 npm --prefix mobile run build
 ```
@@ -118,14 +119,16 @@ Vehicle: fresh app from the bundled store spec, which ships `targets`
 `["api", "web"]` (no `mobile/` directory by design).
 
 ```bash
+cd "$REPO"
 node bin/jardal.js new store-plus --example store --dir /tmp/jardal-1318/store-plus
 cd /tmp/jardal-1318/store-plus
+J=$REPO/bin/jardal.js
 test ! -d mobile && echo 'CONFIRMED: no mobile dir'
 node $J set targets api,web,mobile
 npm run setup
 node $J doctor
 npm --prefix mobile run build
-node /home/develop/development/Jardal/jardal-builder/scripts/smoke.js /tmp/jardal-1318/store-plus
+node $REPO/scripts/smoke.js /tmp/jardal-1318/store-plus
 ```
 
 Observed 2026-12-24:
