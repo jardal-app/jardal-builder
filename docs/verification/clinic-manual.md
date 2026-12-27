@@ -91,7 +91,7 @@ Observed run A, real browser at 1280x577:
 | Disabled user is signed out mid-session | `49-disabled-signed-out.png` |
 | Disabled user cannot sign back in | `50-disabled-login-rejected.png` |
 
-Checklist item 1: PASS.
+Checklist item 1: PARTIAL — web sign in/out/expired/disabled proven (`01`, `02`, `51`, `56`, `49`, `50`); mobile viewport shows sign in/out only (`61`, `62`, `69`), with no expired-session or disabled-user run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## C. Per-module create, edit, detail, delete, search, sort, paginate (web)
 
@@ -111,7 +111,7 @@ paid `Yes`, empty list after each delete).
 Supporting states: empty list `03`, one-record list `05`, delete
 confirmations `15`/`58`/`76`/`78`, per-module search screens `35`–`38`.
 
-Checklist item 2: PASS.
+Checklist item 2: PARTIAL — web 4×7 CRUD matrix proven (§C); mobile viewport shows one module's list/detail/create/delete-confirm only (`63`–`67`, `70`), with no edit/search/sort/paginate run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## D. Field types: save, reload, clear; dates across time zones (web)
 
@@ -130,7 +130,7 @@ Observed run A, real browser:
 - Autoincrement: run B invoice create shows `Number` auto-filled with `1`
   (`77` shows it read back as `1` after edit).
 
-Checklist item 3: PASS.
+Checklist item 3: PARTIAL — web field-type/TZ matrix proven (§D, TZ pair `54`/`55`); mobile viewport shows incidental field values only, with no systematic save/reload/clear or time-zone run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## E. Foreign keys: single, multiple, embedded; autocomplete and select (web)
 
@@ -148,7 +148,7 @@ Observed run A on the evolved scratch app (see §A), real browser:
   doctor `Gap Doctor` options rendered and selected in appointment create
   (path to `75`) and invoice create (path to `77`).
 
-Checklist item 4: PASS.
+Checklist item 4: PARTIAL — web FK matrix proven (§E, resolved detail `53`); mobile viewport resolves Doctors/Primary labels only (`64`, `70`), with no systematic select/autocomplete/multiple/embed run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## F. File upload, preview, removal; map selection (web)
 
@@ -164,7 +164,7 @@ Observed run A, real browser:
   point as a mini-map (`53-detail-fk-map.png`). Run B re-confirmed the
   Leaflet picker renders on a fresh checkout (patient create form).
 
-Checklist item 5: PASS.
+Checklist item 5: PARTIAL — web upload/preview/removal/map proven (§F); mobile viewport shows photo staged → rendered only (`72`, `73`), with no removal or map-picker run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## G. Excel, print and PDF reports with a date range (web)
 
@@ -183,7 +183,7 @@ Observed run A, real browser:
   2026-12-25 00:55 UTC, matching the capture sequence.
 - Print view: `41-report-print.png`.
 
-Checklist item 6: PASS.
+Checklist item 6: PARTIAL — web Excel/PDF/print with date range proven (§G: xlsx `33`, PDF `34`, print `41`); mobile viewport shows the report screen plus an Excel export only (`68`, `71`), with no PDF export file or print run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## H. Non-admin permissions; disabled user; user/group admin (web)
 
@@ -197,7 +197,7 @@ Observed run A, real browser:
 - Disabled user: deactivation control (`48`); an active session is signed out
   (`49`) and sign-in afterwards is rejected (`50`).
 
-Checklist items 7 and 8: PASS.
+Checklist item 7: PARTIAL — web non-admin/disabled matrix proven (§H: `46`, `47`, `48`–`50`); nothing in this item was run on mobile (viewport or device), and the §K on-device re-run is pending. Checklist item 8: PASS (web-only item; group/user administration proven in `42`–`45`).
 
 ## I. Mobile leg (1081x2340 viewport, same headless Chrome)
 
@@ -221,6 +221,23 @@ in desktop Chrome at mobile dimensions with touch-sized UI — real app use
 from a desktop browser, but no device or emulator runtime and short of the
 required real-device evidence. The §K on-device re-run is required as closing
 evidence.
+
+Web-vs-mobile coverage matrix (exact; captures are `docs/verification/evidence-clinic-manual/`):
+
+| Checklist item | Web: headless Chrome 1280x577 | Mobile viewport: headless Chrome 1081x2340 | Mobile device (§K re-run) | Verdict |
+|---|---|---|---|---|
+| 1. Sign in/out, expired session | Sign in `01`, home `02`, sign out `51`, expired `56`, disabled `49`/`50` | Sign in `61`, home `62`, sign out `69`; no expired, no disabled | Pending | PARTIAL |
+| 2. Per-module CRUD/search/sort/paginate | Full 4×7 matrix §C | Patients list `63`, detail `64`/`70`, create `65`→`66`, delete confirm `67`; no edit/search/sort/paginate | Pending | PARTIAL |
+| 3. Field types, dates across TZ | Full §D incl. TZ pair `54`/`55` | Incidental values in list/detail/create; no systematic clear/TZ run | Pending | PARTIAL |
+| 4. FK single/multiple/embed | Full §E, resolved detail `53` | Doctors/Primary resolve `64`/`70`; no systematic picker matrix | Pending | PARTIAL |
+| 5. Upload/preview/removal; map | Full §F (`28`/`29`/`30`/`52`/`53`) | Photo staged `72` → rendered `73`; no removal, no map picker | Pending | PARTIAL |
+| 6. Excel/print/PDF + range | Full §G (xlsx `33`, PDF `34`, print `41`) | Report `68` + xlsx `71`; no PDF file, no print | Pending | PARTIAL |
+| 7. Non-admin; disabled user | Full §H (`46`/`47`/`48`–`50`) | None on mobile | Pending | PARTIAL |
+| 8. User/group admin (web) | Full §H (`42`–`45`) | N/A (web-only item) | N/A | PASS |
+
+Device re-run (verbatim from §K):
+
+> Device/emulator runtime (REQUIRED closing evidence, pending): no separate Android emulator or physical-device run (no SDK/`adb` here). Closing re-run: serve the generated app on the LAN (`npm run dev:mobile` with the machine's LAN IP as `VITE_API_URL` for the mobile build), open `http://<lan-ip>:8100` on the device, and repeat §I (sign in, list, detail, create, delete, report export, photo, sign out).
 
 Mobile leg: PARTIAL (desktop Chrome at mobile size only; §K on-device re-run pending).
 

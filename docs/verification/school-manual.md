@@ -25,7 +25,7 @@ school app generated from `examples/school.jardal.json`:
 | Browser driver | agent-browser 0.38.2 |
 | Browser | Chrome 159 headless (`--no-sandbox` in containers); PDF metadata proves `HeadlessChrome/159.0.0.0` + `Skia/PDF m159`, stamped 03:07 UTC inside the capture sequence |
 | Web viewport | 1280x577 (print view 612x792) |
-| Mobile viewport | 1081x2340 (same headless Chrome, mobile dimensions; no separate device/emulator runtime on this host — see §Gaps) |
+| Mobile viewport | 1081x2340 (same headless Chrome at mobile dimensions; no device or emulator runtime on this host — mobile leg PARTIAL, see §I and §K) |
 | Embedded MongoDB | 7.0.14 via `mongodb-memory-server` (template-pinned default) |
 | Ports | API :4014, web :7011, mobile :8100 |
 
@@ -95,7 +95,7 @@ Mobile leg uses the same route against `http://localhost:8100` at 1081x2340.
 loop. The byte-identical renders prove each path lands on the real `/login`
 page rather than a blank or error state.
 
-Checklist item 1: PASS.
+Checklist item 1: PARTIAL — web sign in/out/expired/disabled proven (`01`, `02`, `43`, `50`, `48`, `49`); mobile viewport shows sign in/out only (`51`, `52`, `62`), with no expired-session or disabled-user run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## C. Per-module create, edit, detail, delete, search, sort, paginate (web)
 
@@ -121,7 +121,7 @@ A1:F13), and the mobile export taken after the deletes plus one mobile
 create/delete pair holds 11 (`61`, A1:F12) — the arithmetic only closes if all
 three web deletes were confirmed.
 
-Checklist item 2: PASS.
+Checklist item 2: PARTIAL — web 3×7 CRUD matrix proven (§C); mobile viewport shows one module's list/detail/create/delete-confirm only (`53`–`59`), with no edit/search/sort/paginate run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## D. Field types: save, reload, clear; dates across time zones (web)
 
@@ -139,7 +139,7 @@ Observed, real browser:
   (`27-date-tz-utc.png`, byte-identical to `24`; `28-date-tz-plus14.png`,
   208 bytes apart); the calendar date stays 14/5/2015 in both.
 
-Checklist item 3: PASS.
+Checklist item 3: PARTIAL — web field-type/TZ matrix proven (§D, TZ pair `27`/`28`); mobile viewport shows incidental field values only (`58`), with no systematic save/reload/clear or time-zone run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## E. Foreign keys: single, multiple, embedded; autocomplete and select (web)
 
@@ -157,7 +157,7 @@ Observed, real browser:
   Inicial"; the same record flows into Excel row 1 (§G), proving one record
   end to end across form, detail and report.
 
-Checklist item 4: PASS.
+Checklist item 4: PARTIAL — web FK matrix proven (§E, resolved detail `22`); mobile viewport leaves the coverage-field FK rows empty (`58`), with no FK picker exercised on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## F. File upload, preview, removal; map selection (web)
 
@@ -172,7 +172,7 @@ Observed, real browser:
   `20-fk-map-filled.png`. The saved location renders as a mini-map with
   coordinates in detail: `22`, `24`.
 
-Checklist item 5: PASS.
+Checklist item 5: PARTIAL — web upload/preview/removal/map proven (§F: `19`, `20`, `22`–`24`); mobile viewport shows photo staged → rendered only (`56`, `58`), with no removal or map-picker run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## G. Excel, print and PDF reports with a date range (web)
 
@@ -193,7 +193,7 @@ Observed, real browser:
   stamped 2026-12-25 03:07 UTC inside the capture sequence.
 - Print view: `35-report-print.png` (612x792 letter layout).
 
-Checklist item 6: PASS.
+Checklist item 6: PARTIAL — web Excel/PDF/print with date range proven (§G: xlsx `33`, PDF `34`, print `35`); mobile viewport shows the report modal plus an Excel export only (`60`, `61`), with no PDF export file or print run on mobile and no device runtime (see §I matrix; §K re-run pending).
 
 ## H. Non-admin permissions; disabled user; user/group admin (web)
 
@@ -209,7 +209,7 @@ Observed, real browser:
   (`48`, byte-identical to the login screen) and sign-in afterwards is
   rejected with "El usuario está deshabilitado" (`49`).
 
-Checklist items 7 and 8: PASS.
+Checklist item 7: PARTIAL — web non-admin/disabled matrix proven (§H: `44`–`49`); nothing in this item was run on mobile (viewport or device), and the §K on-device re-run is pending. Checklist item 8: PASS (web-only item; group/user administration proven in `39`–`42`).
 
 ## I. Mobile leg (1081x2340 viewport, same headless Chrome)
 
@@ -235,11 +235,29 @@ with the same header as the web one.
 
 Mobile runtime caveat: this host ships no Android SDK, `adb`, or emulator
 (all absent, verified 2026-12-25), so the mobile leg ran the served Ionic app
-in the same headless Chrome at mobile dimensions with touch-sized UI — real
-app use, but not a separate device/emulator runtime. Exact host steps for a
-device re-run are in §K.
+in desktop Chrome at mobile dimensions with touch-sized UI — real app use
+from a desktop browser, but no device or emulator runtime and short of the
+required real-device evidence. The §K on-device re-run is required as closing
+evidence.
 
-Mobile leg: PASS with the runtime caveat recorded below.
+Web-vs-mobile coverage matrix (exact; captures are `docs/verification/evidence-school-manual/`):
+
+| Checklist item | Web: headless Chrome 1280x577 | Mobile viewport: headless Chrome 1081x2340 | Mobile device (§K re-run) | Verdict |
+|---|---|---|---|---|
+| 1. Sign in/out, expired session | Sign in `01`, home `02`, sign out `43`, expired `50`, disabled `48`/`49` | Sign in `51`, home `52`, sign out `62`; no expired, no disabled | Pending | PARTIAL |
+| 2. Per-module CRUD/search/sort/paginate | Full 3×7 matrix §C | Estudiantes list `53`, detail `54`, create `55`→`57`, photo detail `58`, delete confirm `59`; no edit/search/sort/paginate | Pending | PARTIAL |
+| 3. Field types, dates across TZ | Full §D incl. TZ pair `27`/`28` | Incidental values `58`; no systematic clear/TZ run | Pending | PARTIAL |
+| 4. FK single/multiple/embed | Full §E, resolved detail `22` | Coverage-field rows empty in `58`; no FK picker exercised | Pending | PARTIAL |
+| 5. Upload/preview/removal; map | Full §F (`19`/`20`/`22`–`24`) | Photo staged `56` → rendered `58`; no removal, no map picker | Pending | PARTIAL |
+| 6. Excel/print/PDF + range | Full §G (xlsx `33`, PDF `34`, print `35`) | Report modal `60` + xlsx `61`; no PDF file, no print | Pending | PARTIAL |
+| 7. Non-admin; disabled user | Full §H (`44`–`49`) | None on mobile | Pending | PARTIAL |
+| 8. User/group admin (web) | Full §H (`39`–`42`) | N/A (web-only item) | N/A | PASS |
+
+Device re-run (verbatim from §K):
+
+> Device/emulator runtime (REQUIRED closing evidence, pending): no separate Android emulator or physical-device run (no SDK/`adb` here). Closing re-run: serve the generated app on the LAN (`node scripts/dev.js api mobile` with the machine's LAN IP as `VITE_API_URL` for the mobile build), open `http://<lan-ip>:8100` on the device, and repeat §I (sign in, list, detail, create, delete, report export, photo, sign out).
+
+Mobile leg: PARTIAL (desktop Chrome at mobile size only; §K on-device re-run pending).
 
 ## J. How the evidence was checked
 
@@ -281,13 +299,16 @@ Observations (2026-12-25, not defects):
 - `node scripts/dev.js api web mobile` boots all three surfaces at once; the
   `dev` / `dev:mobile` npm scripts are just two-target presets of it.
 
+Required closing evidence:
+
+- Device/emulator runtime (REQUIRED closing evidence, pending): no separate
+  Android emulator or physical-device run (no SDK/`adb` here). Closing re-run:
+  serve the generated app on the LAN (`node scripts/dev.js api mobile` with
+  the machine's LAN IP as `VITE_API_URL` for the mobile build), open
+  `http://<lan-ip>:8100` on the device, and repeat §I (sign in, list, detail,
+  create, delete, report export, photo, sign out).
+
 Recorded gaps (out of scope for this ticket or its host):
 
-- Device/emulator runtime: no separate Android emulator or physical-device run
-  (no SDK/`adb` here). Host re-run: serve the generated app on the LAN
-  (`node scripts/dev.js api mobile` with the machine's LAN IP as
-  `VITE_API_URL` for the mobile build), open `http://<lan-ip>:8100` on the
-  device, and repeat §I (sign in, list, detail, create, delete, report
-  export, photo, sign out).
 - Clinic and store apps (sibling tickets #1321/#1322 own them; both closed).
 - macOS and Windows runs (host is Linux).
